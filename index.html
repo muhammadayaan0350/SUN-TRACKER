@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SolarTrack 360 | Smart Solar Panel Efficiency Tracker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-sun"></div>
+
+        <h1>SOLARTRACK 360</h1>
+
+        <p>Initializing Smart Tracking System...</p>
+
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        ☀ SolarTrack 360
+    </div>
+
+    <ul>
+
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#components">Components</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <span class="badge">
+            Renewable Energy Innovation
+        </span>
+
+        <h1>
+            Smart Solar Panel
+            Efficiency Tracker
+        </h1>
+
+        <p class="motto">
+
+            Track the Sun.
+            Capture More Energy.
+            Power a Sustainable Future.
+
+        </p>
+
+        <p>
+
+            A smart solar tracking system that automatically rotates
+            toward maximum sunlight using LDR sensors, servo control,
+            and real-time power monitoring.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#dashboard" class="btn-primary">
+                Live Dashboard
+            </a>
+
+            <a href="#overview" class="btn-secondary">
+                Explore Project
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-animation">
+
+        <img src="project.jpeg"
+             alt="Solar Tracker Prototype"
+             class="project-image">
+
+    </div>
+
+</section>
+
+<!-- PROJECT OVERVIEW -->
+
+<section class="section" id="overview">
+
+    <h2>Project Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Problem</h3>
+
+            <p>
+
+                Traditional solar panels remain fixed while the
+                sun changes position throughout the day.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Solution</h3>
+
+            <p>
+
+                Automatic tracking aligns the panel toward
+                maximum sunlight intensity.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Impact</h3>
+
+            <p>
+
+                Higher energy generation and improved
+                solar efficiency.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROTOTYPE SHOWCASE -->
+
+<section class="section">
+
+    <h2>Prototype Showcase</h2>
+
+    <div class="prototype-container">
+
+        <img src="project.jpeg"
+             alt="Project Prototype"
+             class="prototype-image">
+
+        <div class="prototype-info">
+
+            <h3>Hardware Used</h3>
+
+            <ul>
+
+                <li>Arduino UNO</li>
+
+                <li>LDR Sensors</li>
+
+                <li>Servo Motor SG90</li>
+
+                <li>Solar Panel</li>
+
+                <li>INA219 Current Sensor</li>
+
+                <li>OLED Display</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- LIVE DASHBOARD -->
+
+<section class="section" id="dashboard">
+
+    <h2>Live Monitoring Dashboard</h2>
+
+    <div class="status-box">
+
+        <span class="online-dot"></span>
+
+        SYSTEM STATUS : ONLINE
+
+    </div>
+
+    <div class="timestamp">
+
+        Last Updated :
+        <span id="currentTime"></span>
+
+    </div>
+
+    <div class="system-health">
+
+        <p>🟢 Sensor Status : ACTIVE</p>
+
+        <p>🟢 Servo Status : OPERATIONAL</p>
+
+        <p>🟢 Tracking Mode : AUTO</p>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="metric-card">
+            <h3>Voltage</h3>
+            <p id="voltage">5.20 V</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Current</h3>
+            <p id="current">0.38 A</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Power</h3>
+            <p id="power">1.98 W</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Efficiency</h3>
+            <p id="efficiency">87%</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Panel Angle</h3>
+            <p id="angle">42°</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Light Intensity</h3>
+            <p id="lux">920 Lux</p>
+        </div>
+
+    </div>
+
+    <div class="energy-counter">
+
+        <h3>Total Energy Generated</h3>
+
+        <p id="energyCounter">12.84 Wh</p>
+
+    </div>
+
+</section>
+
+<!-- SYSTEM ARCHITECTURE -->
+
+<section class="section" id="architecture">
+
+    <h2>System Architecture</h2>
+
+   <div class="timeline">
+
+<div class="timeline-item">
+☀ Sunlight
+</div>
+
+<div class="timeline-arrow">
+↓ Detects Light Intensity ↓
+</div>
+
+<div class="timeline-item">
+🔆 LDR Sensors
+</div>
+
+<div class="timeline-arrow">
+↓ Compares Left & Right Light Levels ↓
+</div>
+
+<div class="timeline-item">
+🧠 Arduino UNO
+</div>
+
+<div class="timeline-arrow">
+↓ Calculates Best Tracking Angle ↓
+</div>
+
+<div class="timeline-item">
+⚙ Servo Motor
+</div>
+
+<div class="timeline-arrow">
+↓ Rotates Solar Panel Towards Sun ↓
+</div>
+
+<div class="timeline-item">
+🔋 Solar Panel
+</div>
+
+<div class="timeline-arrow">
+↓ Generates Electrical Energy ↓
+</div>
+
+<div class="timeline-item">
+📊 INA219 Sensor
+</div>
+
+<div class="timeline-arrow">
+↓ Measures Voltage & Current ↓
+</div>
+
+<div class="timeline-item">
+🖥 OLED Display
+</div>
+
+<div class="timeline-arrow">
+↓ Displays Live Output Data ↓
+</div>
+
+</div>
+
+        <div class="timeline-item">
+            🧠 Arduino UNO
+        </div>
+
+        <div class="timeline-process">
+            Calculate optimal angle
+        </div>
+
+        <div class="timeline-item">
+            ⚙ Servo Motor
+        </div>
+
+        <div class="timeline-process">
+            Rotate panel toward sunlight
+        </div>
+
+        <div class="timeline-item">
+            🔋 Solar Panel
+        </div>
+
+        <div class="timeline-process">
+            Generate electrical power
+        </div>
+
+        <div class="timeline-item">
+            📊 INA219 Sensor
+        </div>
+
+        <div class="timeline-process">
+            Measure voltage & current
+        </div>
+
+        <div class="timeline-item">
+            🖥 OLED Display
+        </div>
+
+        <div class="timeline-process">
+            Display live readings
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMPONENTS -->
+
+<section class="section" id="components">
+
+    <h2>Components Used</h2>
+
+    <ul class="component-list">
+
+        <li>
+            <strong>Arduino UNO</strong> –
+            Main microcontroller
+        </li>
+
+        <li>
+            <strong>LDR Sensors</strong> –
+            Detect sunlight intensity
+        </li>
+
+        <li>
+            <strong>Servo Motor SG90</strong> –
+            Rotates the solar panel
+        </li>
+
+        <li>
+            <strong>Solar Panel</strong> –
+            Generates electrical energy
+        </li>
+
+        <li>
+            <strong>INA219 Sensor</strong> –
+            Measures voltage and current
+        </li>
+
+        <li>
+            <strong>OLED Display</strong> –
+            Displays output readings
+        </li>
+
+    </ul>
+
+</section>
+
+<!-- GRAPH -->
+
+<section class="section">
+
+    <h2>Daily Performance Analytics</h2>
+
+    <div class="graph-box">
+
+        <canvas id="powerChart"></canvas>
+
+    </div>
+
+</section>
+
+<!-- EFFICIENCY -->
+
+<section class="section">
+
+    <h2>Efficiency Comparison</h2>
+
+    <div class="comparison">
+
+        <h4>Without Tracking</h4>
+
+        <div class="progress">
+
+            <div class="progress-fill red">
+                65%
+            </div>
+
+        </div>
+
+        <h4>With Tracking</h4>
+
+        <div class="progress">
+
+            <div class="progress-fill green">
+                90%
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMPACT STATS -->
+
+<section class="section">
+
+    <h2>Impact Statistics</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>98%</h3>
+            <p>Tracking Accuracy</p>
+        </div>
+
+        <div class="card">
+            <h3>25%</h3>
+            <p>Efficiency Gain</p>
+        </div>
+
+        <div class="card">
+            <h3>90%</h3>
+            <p>Sunlight Utilization</p>
+        </div>
+
+        <div class="card">
+            <h3>0.5s</h3>
+            <p>Response Time</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECT HIGHLIGHTS -->
+
+<section class="section">
+
+    <h2>Project Highlights</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Automatic Tracking</h3>
+            <p>Tracks maximum sunlight</p>
+        </div>
+
+        <div class="card">
+            <h3>Live Monitoring</h3>
+            <p>Real-time power readings</p>
+        </div>
+
+        <div class="card">
+            <h3>Renewable Energy</h3>
+            <p>Clean energy solution</p>
+        </div>
+
+        <div class="card">
+            <h3>Low Cost Design</h3>
+            <p>Affordable implementation</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SDG -->
+
+<section class="section">
+
+    <h2>Sustainable Development Goals</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            🌍
+            <h3>SDG 7</h3>
+            <p>Affordable & Clean Energy</p>
+        </div>
+
+        <div class="card">
+            🏙
+            <h3>SDG 11</h3>
+            <p>Sustainable Cities</p>
+        </div>
+
+        <div class="card">
+            🌱
+            <h3>SDG 13</h3>
+            <p>Climate Action</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>SolarTrack 360</h3>
+
+    <p>
+        Smart Solar Tracking for Sustainable Energy
+    </p>
+
+    <p>
+        © 2026 All Rights Reserved
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
